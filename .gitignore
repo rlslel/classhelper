@@ -1,0 +1,62 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# 실제 교사 이름이 들어간 나이스 원본 파일 — 절대 커밋 금지
+/samples-private/
+*.pdf
+!/fixtures/**/*.pdf
+!/docs/안내서.pdf
+
+# pdf.js 작업 파일 (scripts/copy-pdf-worker.mjs가 만듦)
+/public/pdf.worker.min.mjs
+
+# 직접 테스트용 가상 PDF (npm run test-data 로 다시 만들 수 있음)
+/테스트자료/
+
+# 다른 AI 도구(Codex)가 자동으로 만드는 CLAUDE.md 사본 — 이 프로젝트에서는 쓰지 않음
+AGENTS.md
+
+# 배포판 (npm run build:site 결과)
+/site/
+
+# 빌드 확인용 임시 폴더
+/.next-build/

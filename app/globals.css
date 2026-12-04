@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* 연배 있으신 선생님도 읽기 쉽게: 흐린 회색 글씨를 한 단계 진하게 (12/3) */
+@theme {
+  --color-gray-400: oklch(0.55 0.02 264);
+  --color-gray-500: oklch(0.45 0.02 264);
+  --color-gray-600: oklch(0.38 0.02 264);
+}
+
+/* 기본 글자 크기를 키운다 (Tailwind 크기는 모두 rem 이라 화면 전체가 함께 커진다) */
+html {
+  font-size: 112.5%; /* 18px */
+}
+/* [가 글자 크게] 를 누르면 */
+html.text-big {
+  font-size: 131.25%; /* 21px */
+}
+
+body {
+  font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+  background: #ffffff;
+  color: #171717;
+  line-height: 1.55;
+  /* 줄이 넘어갈 때 글자 단위가 아니라 어절(띄어쓰기) 단위로 (12/4 사용자: '넣으\n면' 같은 줄바꿈 싫음).
+     긴 영문·주소처럼 띄어쓰기가 없어 칸을 넘칠 때만 글자 단위로 끊는다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* 마지막 줄에 한 어절만 덩그러니 남지 않게, 제목은 줄 길이를 고르게 (지원 브라우저만) */
+p,
+li,
+td,
+dd {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* 누를 수 있는 것은 손가락·마우스로 누르기 쉽게, 키보드로 고를 때는 테두리가 또렷하게 */
+button,
+[role="button"],
+select,
+label:has(> input[type="file"]) {
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
